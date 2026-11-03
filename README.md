@@ -5,10 +5,11 @@
 Rust port of `Wavelet_filter_func.m` (Fabrice Cordelières / DeriveryLab 2008).  
 Applies a multi-scale wavelet *à trous* bandpass filter to every frame of a TIFF stack and writes a Fiji/ImageJ-compatible output TIFF.
 
-Two implementations of the same filter, with identical output pixels:
+Two implementations of the same filter, with identical output pixels, and two ways to run it from Fiji:
 
 - **`wavelet` binary** (Rust, CPU or CUDA GPU): command line and the processing pipeline (Processing_suite / Processing_suiteR denoising).
-- **Fiji plugin** `Wavelet_A_Trous.jar` (pure Java, CPU): **Process › Filters › Wavelet a trous filter...** in Fiji. Replaces the former StartupMacros macro (`wavelet_a_trous.ijm`, now in `oldies/`), which ran the binary on the image's *file on disk*: unsaved changes were ignored and only TIFF files worked.
+- **Fiji macro** `wavelet_a_trous.ijm` — **Plugins › Macros › Wavelet a trous filter** (installed in StartupMacros): runs the binary (multiCPU, monoCPU or **GPU**) on the image's *file on disk* — the image must be a saved TIFF, unsaved changes are ignored — or, with no image open, on a folder.
+- **Fiji plugin** `Wavelet_A_Trous.jar` (pure Java, CPU): **Process › Filters › Wavelet a trous filter...**: filters the image *as it is in memory* (any format, unsaved edits included) into a new image, or a folder with no image open; recordable in macros.
 
 ---
 
@@ -62,7 +63,7 @@ run("Wavelet a trous filter...", "k1=1 k2=4 f32");                  // no averag
 run("Wavelet a trous filter...", "folder=[D:/data/raw] k1=1 k2=8 average");   // no image open: folder mode
 ```
 
-The plugin computes on the CPU only. Its speed is that of the binary's CPU mode (see [Validation](#validation)); for very large batches the binary's `--gpu` mode is faster.
+The plugin computes on the CPU only. Its speed is that of the binary's CPU mode (see [Validation](#validation)); for very large stacks or batches on a machine with a CUDA GPU, the macro **Plugins › Macros › Wavelet a trous filter** with *Computation: GPU* (the binary's `--gpu` mode) is faster. The macro finds the binary in Fiji's `plugins` folder, else on the NAS (`Image_processing_repo\standalone\RUST_wavelet`); `build_all.bat` keeps it in the four StartupMacros (between its `@@WAVELET_ATROUS_RUST_*@@` markers, via `update_startup_macro.ps1`).
 
 Sources: `fiji_plugin/src/` (`Wavelet_A_Trous.java` = dialog, image and folder modes; `wavelet/WaveletFilter.java` = the filter). `fiji_plugin/test/parity.py` runs the binary and the plugin's code path (`test/WaveletBench.java`, outside Fiji) on a folder of TIFFs and checks the pixels are identical — run it after any change to either implementation.
 
