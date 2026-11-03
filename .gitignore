@@ -5,3 +5,7 @@
 /fiji_plugin/build/
 /fiji_plugin/Wavelet_A_Trous.jar
 __pycache__/
+
+# Kept on disk, not tracked: archived macro (replaced by the plugin) and an old validation script
+/oldies/
+/analyze_diff.py
