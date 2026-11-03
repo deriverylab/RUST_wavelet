@@ -1,0 +1,7 @@
+/target
+.claude/
+
+# Fiji plugin build outputs (build_all.bat keeps the jar between builds)
+/fiji_plugin/build/
+/fiji_plugin/Wavelet_A_Trous.jar
+__pycache__/
