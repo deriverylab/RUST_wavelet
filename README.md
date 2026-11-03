@@ -39,7 +39,7 @@ sh fiji_plugin/build.sh                                         # Fiji plugin (J
 
 > **Note:** the Linux build must target the native GNU toolchain (not `x86_64-unknown-linux-musl`) because the CUDA runtime requires glibc.
 
-The binary is written to `target\release\wavelet.exe` (Windows) or `target/release/wavelet` (Linux); the plugin to `fiji_plugin\Wavelet_A_Trous.jar` (only `ij.jar` needed, no native code). `build_all.bat` builds both and deploys the jar to the `plugins\` folder of Fiji@deriverylab and the cluster's Fiji@scheduler_linux.
+The binary is written to `target\release\wavelet.exe` (Windows) or `target/release/wavelet` (Linux); the plugin to `fiji_plugin\Wavelet_A_Trous.jar` (only `ij.jar` needed, no native code). `build_all.bat` builds both and deploys the jar to the `plugins\` folder of Fiji@deriverylab and the cluster's Fiji@scheduler_linux. The jar is committed to git, ready to drop into any Fiji `plugins` folder; `build_all.bat` rebuilds it only when a file in `fiji_plugin/src` or `plugins.config` is newer than it — after changing the plugin, commit the rebuilt jar with the sources.
 
 ---
 

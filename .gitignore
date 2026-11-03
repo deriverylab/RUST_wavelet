@@ -1,9 +1,9 @@
 /target
 .claude/
 
-# Fiji plugin build outputs (build_all.bat keeps the jar between builds)
+# Fiji plugin build outputs (fiji_plugin/Wavelet_A_Trous.jar itself is committed: build_all.bat
+# rebuilds it only when a plugin source is newer, so it changes only with the code)
 /fiji_plugin/build/
-/fiji_plugin/Wavelet_A_Trous.jar
 __pycache__/
 
 # Kept on disk, not tracked: archived macro (replaced by the plugin) and an old validation script
